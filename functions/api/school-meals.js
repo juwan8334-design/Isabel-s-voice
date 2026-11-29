@@ -1,22 +1,40 @@
-// Public meal data only. No user session or student information is needed.
-export async function onRequestGet({request,env}) {
-  const url=new URL(request.url), date=url.searchParams.get('date')||'';
-  const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':status===200?'public, max-age=300':'no-store','X-Content-Type-Options':'nosniff'}});
-  if(!/^\d{8}$/.test(date))return json({error:'날짜 형식 오류'},400);
-  const iso=date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6,8),d=new Date(iso+'T00:00:00Z');
-  if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==iso)return json({error:'날짜 오류'},400);
-  const today=new Date(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())+'T00:00:00Z');
-  if(Math.abs(+d-+today)>7*86400000)return json({error:'조회 기간 오류'},400);
-  const q=new URL('https://open.neis.go.kr/hub/mealServiceDietInfo');
-  for(const [k,v] of Object.entries({Type:'json',pIndex:'1',pSize:'5',ATPT_OFCDC_SC_CODE:'C10',SD_SCHUL_CODE:'7191040',MLSV_YMD:date}))q.searchParams.set(k,v);
-  if(env.NEIS_API_KEY)q.searchParams.set('KEY',env.NEIS_API_KEY);
-  try{
-    const response=await fetch(q.toString(),{signal:AbortSignal.timeout(8000),cf:{cacheEverything:true,cacheTtl:300}});
-    if(!response.ok)return json({error:'급식 원본 서버 오류'},502);
-    const data=await response.json();
-    if(data.RESULT?.CODE==='INFO-200')return json({rows:[]});
-    const rows=data.mealServiceDietInfo?.find(x=>Array.isArray(x.row))?.row;
-    if(!Array.isArray(rows))return json({error:'급식 조회 실패'},502);
-    return json({rows:rows.filter(x=>String(x.MLSV_YMD)===date&&String(x.SD_SCHUL_CODE)==='7191040').map(x=>({name:String(x.MMEAL_SC_NM||'급식'),dishes:String(x.DDISH_NM||'').split(/<br\s*\/?\s*>/i).map(v=>v.replace(/<[^>]*>/g,'').trim()).filter(Boolean)}))});
-  }catch{return json({error:'급식 서버 연결 실패'},502);}
+// Public school information only. No student data, login, or database access.
+const BOARD='https://school.busanedu.net/isabelle-m/na/ntt/selectNttList.do?bbsId=1029617&mi=647589';
+const CALENDAR='https://school.busanedu.net/isabelle-m/dv/dietView/selectDietCalendarView.do?mi=647590';
+const DETAIL='https://school.busanedu.net/isabelle-m/na/ntt/selectNttInfo.do?mi=647589&nttSn=';
+const SCHOOL='7191040', HIGH_SCHOOL='7150344';
+const decode=s=>String(s||'').replace(/&(?:nbsp|#160);/gi,' ').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&#(\d+);/g,(_,n)=>{const v=Number(n);return v<=0x10ffff?String.fromCodePoint(v):'';});
+const text=s=>decode(String(s).replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
+function dateObj(key){if(!/^\d{8}$/.test(key))return null;const iso=key.slice(0,4)+'-'+key.slice(4,6)+'-'+key.slice(6,8),d=new Date(iso+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===iso?d:null;}
+function schoolToday(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/-/g,'');}
+function json(body,status=200,ttl=300){return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':status===200?`public, max-age=${ttl}`:'no-store','X-Content-Type-Options':'nosniff'}});}
+function attr(markup,name){const m=markup.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))','i'));return decode(m?.[1]??m?.[2]??m?.[3]??'');}
+// Read only explicit post IDs from public meal-board rows. Never follow arbitrary links.
+export function findNotice(html,month){const year=Number(month.slice(0,4)),mon=Number(month.slice(4)),candidates=[];for(const match of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)){const row=match[1],rowText=text(row);const stamp=rowText.match(/\b(20\d{2})[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})\b/);if(!stamp)continue;const postedYear=Number(stamp[1]),postedMonth=Number(stamp[2]);if(!((postedYear===year&&postedMonth===mon)||(mon===1?postedYear===year-1&&postedMonth===12:postedYear===year&&postedMonth===mon-1)))continue;for(const a of row.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){const title=text(a[2]);if(!new RegExp('(?:^|[^0-9])'+mon+'\\s*월\\s*(?:급식\\s*)?식단표').test(title)||/영양|통신문|교육자료/.test(title))continue;const href=attr(a[1],'href'),onclick=attr(a[1],'onclick');let id=(href.match(/[?&]nttSn=(\d{5,12})(?:\D|$)/i)||[])[1];if(!id){const raw=attr(a[1],'data-ntt-sn')||attr(a[1],'data-nttsn')||attr(a[1],'data-id');if(/^\d{5,12}$/.test(raw))id=raw;}if(!id){const call=(onclick+' '+href).match(/(?:selectNttInfo|goView|nttView|fnView|fn_view|goDetail|fn_detail)\s*\(\s*['"]?(\d{5,12})['"]?\s*(?:,|\))/i);if(call)id=call[1];}candidates.push({title:title.slice(0,160),url:id?DETAIL+id:BOARD,direct:!!id,outsourced:/위탁|도시락/.test(title),stamp:postedYear*10000+postedMonth*100+Number(stamp[3])});}}
+ candidates.sort((a,b)=>Number(b.outsourced)-Number(a.outsourced)||b.stamp-a.stamp);return candidates[0]||null;}
+async function getNotice(month){try{const r=await fetch(BOARD,{signal:AbortSignal.timeout(5000),redirect:'error',cf:{cacheEverything:true,cacheTtl:900}});if(!r.ok)return null;const html=await r.text();if(html.length>1500000)return null;return findNotice(html,month);}catch{return null;}}
+// Query individual dates: unauthenticated NEIS requests may be limited to five rows.
+async function neis(date,school,env){
+ const q=new URL('https://open.neis.go.kr/hub/mealServiceDietInfo');
+ for(const [k,v] of Object.entries({Type:'json',pIndex:'1',pSize:'10',ATPT_OFCDC_SC_CODE:'C10',SD_SCHUL_CODE:school,MLSV_YMD:date,MMEAL_SC_CODE:'2'}))q.searchParams.set(k,v);
+ if(env.NEIS_API_KEY)q.searchParams.set('KEY',env.NEIS_API_KEY);
+ const r=await fetch(q.toString(),{signal:AbortSignal.timeout(3500),redirect:'error',cf:{cacheEverything:true,cacheTtl:300}});
+ if(!r.ok)throw Error('upstream');const data=await r.json();
+ if(data.RESULT?.CODE==='INFO-200'||data.mealServiceDietInfo?.some(x=>x.head?.some(h=>h.RESULT?.CODE==='INFO-200')))return [];
+ const rows=data.mealServiceDietInfo?.find(x=>Array.isArray(x.row))?.row;if(!Array.isArray(rows))throw Error('invalid upstream');
+ return rows.filter(x=>String(x.MLSV_YMD)===date&&String(x.SD_SCHUL_CODE)===school&&String(x.MMEAL_SC_CODE)==='2').map(x=>({name:'중식',source:school===SCHOOL?'middle':'high',dishes:String(x.DDISH_NM||'').split(/<br\s*\/?\s*>/i).map(text).filter(Boolean)})).filter(x=>x.dishes.length);
+}
+async function dayMeals(date,env){
+ let middleFailed=false;try{const rows=await neis(date,SCHOOL,env);if(rows.length)return {rows,status:'neis',notice:null};}catch{middleFailed=true;}
+ try{const rows=await neis(date,HIGH_SCHOOL,env);if(rows.length)return {rows,status:'neis',notice:null};}catch{return {rows:[],status:'unavailable',notice:null};}
+ return {rows:[],status:middleFailed?'unavailable':'not_listed',notice:null};
+}
+export async function onRequestGet({request,env={}}){
+ const url=new URL(request.url),legacy=!url.searchParams.has('dates');const keys=[...new Set((url.searchParams.get('dates')||url.searchParams.get('date')||'').split(','))];const today=dateObj(schoolToday());
+ if(keys.length<1||keys.length>7||keys.some(k=>!dateObj(k)||Math.abs(+dateObj(k)-+today)>7*86400000))return json({error:'조회 날짜 오류'},400);
+ const days=Object.fromEntries(await Promise.all(keys.map(async k=>[k,await dayMeals(k,env)])));
+ const months=[...new Set(keys.filter(k=>!days[k].rows.length&&![0,6].includes(dateObj(k).getUTCDay())).map(k=>k.slice(0,6)))];
+ const notices=Object.fromEntries(await Promise.all(months.map(async m=>[m,await getNotice(m)])));
+ for(const k of keys)if(!days[k].rows.length)days[k].notice=notices[k.slice(0,6)]||null;
+ return json(legacy?{...days[keys[0]],board:BOARD,calendar:CALENDAR}:{days,board:BOARD,calendar:CALENDAR},200,Object.values(days).some(d=>d.status==='unavailable')?60:300);
 }
