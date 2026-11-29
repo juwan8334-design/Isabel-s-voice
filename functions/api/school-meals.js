@@ -3,6 +3,7 @@ const BOARD='https://school.busanedu.net/isabelle-m/na/ntt/selectNttList.do?bbsI
 const CALENDAR='https://school.busanedu.net/isabelle-m/dv/dietView/selectDietCalendarView.do?mi=647590';
 const DETAIL='https://school.busanedu.net/isabelle-m/na/ntt/selectNttInfo.do?mi=647589&nttSn=';
 const SCHOOL='7191040', HIGH_SCHOOL='7150344';
+const BUILD='MEAL-DIAG-2';
 const decode=s=>String(s||'').replace(/&(?:nbsp|#160);/gi,' ').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&#(\d+);/g,(_,n)=>{const v=Number(n);return v<=0x10ffff?String.fromCodePoint(v):'';});
 const text=s=>decode(String(s).replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
 function dateObj(key){if(!/^\d{8}$/.test(key))return null;const iso=key.slice(0,4)+'-'+key.slice(4,6)+'-'+key.slice(6,8),d=new Date(iso+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===iso?d:null;}
@@ -18,21 +19,32 @@ async function neis(date,school,env){
  const q=new URL('https://open.neis.go.kr/hub/mealServiceDietInfo');
  for(const [k,v] of Object.entries({Type:'json',pIndex:'1',pSize:'10',ATPT_OFCDC_SC_CODE:'C10',SD_SCHUL_CODE:school,MLSV_YMD:date,MMEAL_SC_CODE:'2'}))q.searchParams.set(k,v);
  if(env.NEIS_API_KEY)q.searchParams.set('KEY',env.NEIS_API_KEY);
- const r=await fetch(q.toString(),{signal:AbortSignal.timeout(3500),redirect:'error',cf:{cacheEverything:true,cacheTtl:300}});
- if(!r.ok)throw Error('upstream');const data=await r.json();
+ const signal=AbortSignal.timeout(10000);
+ let r;
+ try { r=await fetch(q.toString(),{signal,redirect:'manual',headers:{Accept:'application/json'},cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':300,'300-599':0}}}); }
+ catch { throw Error(signal.aborted?'timeout':'network_error'); }
+ if(r.status>=300&&r.status<400)throw Error('http_redirect_'+r.status);
+ if(!r.ok)throw Error('http_'+r.status);
+ let data;try{data=await r.json();}catch{throw Error(signal.aborted?'timeout':'invalid_json');}
  if(data.RESULT?.CODE==='INFO-200'||data.mealServiceDietInfo?.some(x=>x.head?.some(h=>h.RESULT?.CODE==='INFO-200')))return [];
- const rows=data.mealServiceDietInfo?.find(x=>Array.isArray(x.row))?.row;if(!Array.isArray(rows))throw Error('invalid upstream');
+ const rows=data.mealServiceDietInfo?.find(x=>Array.isArray(x.row))?.row;if(!Array.isArray(rows)){const code=data.RESULT?.CODE||data.mealServiceDietInfo?.find(x=>x.head)?.head?.find(h=>h.RESULT)?.RESULT?.CODE;throw Error(typeof code==='string'&&/^(?:INFO|ERROR)-[0-9]{3}$/.test(code)?code:'invalid_response');}
  return rows.filter(x=>String(x.MLSV_YMD)===date&&String(x.SD_SCHUL_CODE)===school&&String(x.MMEAL_SC_CODE)==='2').map(x=>({name:'중식',source:school===SCHOOL?'middle':'high',dishes:String(x.DDISH_NM||'').split(/<br\s*\/?\s*>/i).map(text).filter(Boolean)})).filter(x=>x.dishes.length);
 }
+const errorCode=e=>/^(?:timeout|network_error|invalid_json|invalid_response|http_(?:redirect_)?[0-9]{3}|(?:INFO|ERROR)-[0-9]{3})$/.test(e?.message||'')?e.message:'unexpected_error';
 async function dayMeals(date,env){
- let middleFailed=false;try{const rows=await neis(date,SCHOOL,env);if(rows.length)return {rows,status:'neis',notice:null};}catch{middleFailed=true;}
- try{const rows=await neis(date,HIGH_SCHOOL,env);if(rows.length)return {rows,status:'neis',notice:null};}catch{return {rows:[],status:'unavailable',notice:null};}
- return {rows:[],status:middleFailed?'unavailable':'not_listed',notice:null};
+ const diagnostics={middle:'not_checked',high:'not_checked'};
+ for(const [label,school] of [['middle',SCHOOL],['high',HIGH_SCHOOL]]){
+  try{const rows=await neis(date,school,env);diagnostics[label]=rows.length?'ok':'no_data';if(rows.length)return {rows,status:'neis',notice:null,diagnostics};}
+  catch(e){diagnostics[label]=errorCode(e);}
+ }
+ return {rows:[],status:diagnostics.middle==='no_data'&&diagnostics.high==='no_data'?'not_listed':'unavailable',notice:null,diagnostics};
 }
 export async function onRequestGet({request,env={}}){
- const url=new URL(request.url),legacy=!url.searchParams.has('dates');const keys=[...new Set((url.searchParams.get('dates')||url.searchParams.get('date')||'').split(','))];const today=dateObj(schoolToday());
- if(keys.length<1||keys.length>7||keys.some(k=>!dateObj(k)||Math.abs(+dateObj(k)-+today)>7*86400000))return json({error:'조회 날짜 오류'},400);
+ const url=new URL(request.url),legacy=!url.searchParams.has('dates');const keys=[...new Set((url.searchParams.get('dates')||url.searchParams.get('date')||'').split(','))];const today=dateObj(schoolToday()),diagnostic=url.searchParams.get('diagnostic')==='1';
+ if(keys.length<1||keys.length>(diagnostic?1:7)||keys.some(k=>!dateObj(k)||(+dateObj(k)-+today>7*86400000||+today-+dateObj(k)>(diagnostic?30:7)*86400000)))return json({error:'조회 날짜 오류'},400);
  const days=Object.fromEntries(await Promise.all(keys.map(async k=>[k,await dayMeals(k,env)])));
+ if(diagnostic){const d=days[keys[0]];return new Response(JSON.stringify({...d,build:BUILD,board:BOARD,calendar:CALENDAR}),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}
+ for(const d of Object.values(days))delete d.diagnostics;
  const months=[...new Set(keys.filter(k=>!days[k].rows.length&&![0,6].includes(dateObj(k).getUTCDay())).map(k=>k.slice(0,6)))];
  const notices=Object.fromEntries(await Promise.all(months.map(async m=>[m,await getNotice(m)])));
  for(const k of keys)if(!days[k].rows.length)days[k].notice=notices[k.slice(0,6)]||null;
