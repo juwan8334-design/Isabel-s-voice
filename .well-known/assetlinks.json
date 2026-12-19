@@ -10,5 +10,17 @@
         "7D:09:2E:57:2E:62:8F:EB:E9:4E:41:A7:12:26:30:64:FF:7C:1D:73:40:91:E2:D5:4D:62:E3:8E:7C:68:66:9B"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.ourvoice.app",
+      "sha256_cert_fingerprints": [
+        "7D:09:2E:57:2E:62:8F:EB:E9:4E:41:A7:12:26:30:64:FF:7C:1D:73:40:91:E2:D5:4D:62:E3:8E:7C:68:66:9B"
+      ]
+    }
   }
 ]
