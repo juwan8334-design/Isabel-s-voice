@@ -28,9 +28,9 @@ self.addEventListener("fetch", (e) => {
 self.addEventListener("push", (e) =>
   e.waitUntil(
     self.registration.showNotification("Isabelle's Voice", {
-      body: "관리자 검토함을 확인해 주세요.",
-      icon: "./icon-192.png",
-      tag: "iv-review",
+      body: "새 알림이 도착했어요. 알림 센터에서 확인해 주세요.",
+      icon: "./iv-book-v11-192.png",
+      tag: "iv-notices",
       renotify: true,
     }),
   ),
@@ -39,10 +39,10 @@ self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   e.waitUntil(
     (async () => {
-      const url = new URL("./?review=1", self.registration.scope);
+      const url = new URL("./?notices=1", self.registration.scope);
       for (const client of await self.clients.matchAll({ type: "window" })) {
         if (new URL(client.url).pathname === url.pathname) {
-          client.postMessage("iv-review");
+          client.postMessage("iv-notices");
           return client.focus();
         }
       }
