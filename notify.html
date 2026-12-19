@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>알림 권한 점검 · Isabelle’s Voice</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eff4fb;color:#23395f;font:16px/1.6 system-ui;word-break:keep-all;overflow-wrap:anywhere}main{max-width:500px;margin:auto;padding:24px 16px}header{display:flex;gap:10px;align-items:center;font-weight:700}img{border-radius:12px}section{background:white;padding:20px;border:1px solid #dae2ef;border-radius:24px;margin:18px 0}h1{font-size:24px;margin:0}p{margin:12px 0}button,a{display:block;text-align:center;text-decoration:none;border:0;padding:13px 8px;font:inherit;font-weight:650;border-radius:14px;width:100%;background:#2458ba;color:white;margin:10px 0;cursor:pointer}button:disabled{opacity:.55}#again,a{background:#e7efff;color:#214485}summary{cursor:pointer;font-weight:bold}li{margin:10px 0}ol{padding-left:20px}#state{background:#edf6f5;padding:10px;border-radius:10px;color:#155957;font-weight:650}small{color:#546984}</style></head>
+<body><main><header><img width="40" height="40" src="./iv-book-v11-192.png" alt="">Isabelle’s Voice</header>
+<section><h1>알림 권한 점검</h1><p id="state" role="status"></p><p id="result" role="status">이 기기에서 사이트 알림을 허용했는지 확인해요. 로그인이나 계정 등록은 필요 없어요.</p>
+<button id="ask">권한 요청</button><button id="again">상태 다시 확인</button><small>여기서는 이 기기에만 테스트 알림을 표시해요. 실제 알림 등록은 앱에서 진행해 주세요.</small></section>
+<section><details id="help"><summary>권한 창이 안 뜨나요?</summary><p>설치한 앱의 알림을 켜도 사이트 권한이 미결정일 수 있어요.</p><ol><li>Chrome 주소창에 <b>isabels-voice.pages.dev/notify</b>를 직접 입력하세요.</li><li>주소 왼쪽의 사이트 정보 → 권한 → 알림을 허용하세요. 알림 항목이 없으면 아래 ‘권한 요청’을 누른 뒤 주소창 주변의 작은 안내를 확인하세요.</li><li>허용 후 설치한 앱으로 돌아가 ‘알림 켜기 · 테스트’를 누르세요.</li></ol><p>주소창에도 안내가 없다면 Chrome 설정 → 사이트 설정 → 알림에서 이 사이트가 차단됐는지 확인하세요.</p></details></section>
+<a href="./?notices=1">알림 센터로 돌아가기</a></main><script>
+function ivAsk(hint){
+ return new Promise((resolve,reject)=>{
+ let watch,slow,limit,ended=false
+ function finish(p,err){
+ if(ended)return
+ ended=true;clearInterval(watch);clearTimeout(slow);clearTimeout(limit)
+ if(err)reject(err);else resolve(p)
+ }
+ function read(){const p=Notification.permission;if(p==='granted'||p==='denied')finish(p)}
+ watch=setInterval(read,500)
+ slow=setTimeout(()=>{read();if(!ended)hint()},3500)
+ limit=setTimeout(()=>{read();if(!ended)finish('waiting')},20000)
+ try{
+ const response=Notification.requestPermission(p=>finish(p))
+ if(response?.then)response.then(p=>finish(p),err=>finish(null,err))
+ }catch(err){finish(null,err)}
+ })
+}
+const el=id=>document.getElementById(id),btn=el('ask'),result=el('result'),help=el('help')
+let busy=false
+function refresh(){
+ const p=window.Notification?.permission
+ el('state').textContent=(matchMedia('(display-mode: standalone)').matches?'설치 앱':'웹')+' · 사이트 알림 '+({granted:'허용됨',denied:'차단됨',default:'미결정'}[p]||'지원 안 됨')
+ btn.disabled=busy||!p||p==='denied'
+ btn.textContent=p==='granted'?'기기 표시 테스트':p==='denied'?'사이트 설정에서 허용해 주세요':'권한 요청'
+ if(p==='denied')help.open=true
+ return p
+}
+const read=()=>{const p=refresh();if(!busy)result.textContent=p==='granted'?'권한이 허용됐어요. 기기 표시 테스트를 눌러 보세요.':'아래 권한 창 안내를 확인해 주세요.'}
+el('again').onclick=read
+window.addEventListener('focus',read)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)read()})
+btn.onclick=async()=>{
+ if(busy)return
+ busy=true;const p=refresh()
+ try{
+ if(p==='default'){
+ result.textContent='권한 요청 중…'
+ const q=await ivAsk(()=>{help.open=true;result.textContent='창이 없으면 주소창 주변의 알림 안내 또는 사이트 권한을 확인하세요.'})
+ result.textContent=q==='granted'?'허용됐어요. 기기 표시 테스트를 눌러 보세요.':'권한이 확인되지 않았어요. 아래 안내를 확인하세요.'
+ help.open=q!=='granted'
+ }else if(p==='granted'){
+ result.textContent='기기에서 알림을 표시하는 중…'
+ await Promise.race([(async()=>{await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;await reg.showNotification('Isabelle’s Voice',{body:'이 기기의 알림 표시 테스트입니다.',icon:'./iv-book-v11-192.png',tag:'iv-local-test'})})(),new Promise((_,reject)=>setTimeout(reject,9000))])
+ result.textContent='표시 요청을 마쳤어요. 휴대폰 알림창을 내려 확인해 주세요.'
+ }
+ }catch{help.open=true;result.textContent='요청을 마치지 못했어요. 사이트 및 기기 권한을 확인해 주세요.'}finally{busy=false;refresh()}
+}
+refresh()
+</script></body></html>
