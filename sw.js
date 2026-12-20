@@ -30,6 +30,7 @@ self.addEventListener("push", (e) =>
     Promise.all([self.registration.showNotification("Isabelle's Voice", {
       body: "새 알림이 도착했어요. 알림 센터에서 확인해 주세요.",
       icon: "./iv-book-v11-192.png",
+      badge: "./iv-badge.png",
       tag: "iv-notices",
       renotify: true,
     }),self.clients.matchAll({type:'window'}).then(list=>list.forEach(c=>c.postMessage("iv-arrived")))]),
