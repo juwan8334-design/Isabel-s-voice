@@ -12,7 +12,7 @@ self.addEventListener("fetch", (e) => {
     fetch(e.request).catch(
       () =>
         new Response(
-          '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isabelle&#39;s voice</title><main style="margin:15vh auto;padding:24px;max-width:460px;font-family:system-ui;color:#263d67"><h1>Isabelle&#39;s voice</h1><p>인터넷 연결을 확인해 주세요. 건의와 투표는 온라인에서 이용할 수 있어요.</p><a href="">다시 시도</a></main></html>',
+          '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Our Voice</title><main style="margin:15vh auto;padding:24px;max-width:460px;font-family:system-ui;color:#263d67"><h1>Our Voice</h1><p>인터넷 연결을 확인해 주세요. 건의와 투표는 온라인에서 이용할 수 있어요.</p><a href="">다시 시도</a></main></html>',
           {
             status: 503,
             headers: {
@@ -27,10 +27,10 @@ self.addEventListener("fetch", (e) => {
 
 self.addEventListener("push", (e) =>
   e.waitUntil(
-    Promise.all([self.registration.showNotification("Isabelle's Voice", {
+    Promise.all([self.registration.showNotification("Our Voice", {
       body: "새 알림이 도착했어요. 알림 센터에서 확인해 주세요.",
-      icon: "./iv-book-v11-192.png",
-      badge: "./iv-badge.png",
+      icon: "./ov-192.png",
+      badge: "./ov-badge.png",
       tag: "iv-notices",
       renotify: true,
     }),self.clients.matchAll({type:'window'}).then(list=>list.forEach(c=>c.postMessage("iv-arrived")))]),

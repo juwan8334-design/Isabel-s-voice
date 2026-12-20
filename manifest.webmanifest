@@ -1,30 +1,15 @@
 {
-  "name": "Isabelle's voice",
-  "short_name": "Isabelle's voice",
+  "name": "Our Voice",
+  "short_name": "Our Voice",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f8fc",
+  "background_color": "#0b2046",
   "theme_color": "#263d67",
   "icons": [
-    {
-      "src": "iv-book-v11-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "iv-book-v11-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "iv-book-v11-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src":"ov-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"ov-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"ov-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
   ]
 }
