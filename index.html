@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d67"><title>Our Voice</title><meta name="voice-build" content="OV-1221-8"><link rel="icon" href="ov-192.png"><link rel="apple-touch-icon" href="ov-180.png"><meta name="apple-mobile-web-app-title" content="Our Voice"><meta name="application-name" content="Our Voice"><link rel="manifest" href="manifest.webmanifest">
+<!doctype html><html lang="ko"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d67"><title>Our Voice</title><meta name="voice-build" content="OV-1221-9"><link rel="icon" href="ov-192.png"><link rel="apple-touch-icon" href="ov-180.png"><meta name="apple-mobile-web-app-title" content="Our Voice"><meta name="application-name" content="Our Voice"><link rel="manifest" href="manifest.webmanifest">
 <script>
 // One entry per independent deployment. Keep aliases for the same school together.
 // Supply only public project keys. Membership, roles, reports and push stay in that school's project.
@@ -338,6 +338,81 @@ body.ovAdmin:not(.officeExpanded) header .header{gap:4px;padding:9px 8px}
 body.ovAdmin:not(.officeExpanded) header #ivBrand{flex-basis:32px;width:32px;height:32px}
 }
 @media(max-width:365px){body.ovAdmin:not(.officeExpanded) header #ivBrand{display:none}body.ovAdmin:not(.officeExpanded) header .account{justify-content:space-between}}
+</style><style>/* Space touch targets while keeping headers and data rows compact. */
+body .header .account,body .filters,body .studentTabs,body .footerTools,body .schoolMealTools,
+body .actions,body .cardActions,body #topSuggestions,body #phoneCard .actions,body #ivWelcome .actions,
+#admin .ovMenu,#officeQuick,#officeNav,#officeFilter,#admin #accountsPanel #admissionPanel{gap:12px}
+body.ovAdmin:not(.officeExpanded) header .account{gap:10px}
+body nav,body .cards{gap:14px}
+#admin #accountsPanel #accountFilters{gap:9px;margin-bottom:16px}
+#admin #accountsPanel .rosterActions{gap:13px}
+#admin #accountsPanel .acItem{gap:10px;padding:15px 0}
+#admin #accountsPanel .rosterActions button{min-width:48px;min-height:46px}
+#admin #accountsPanel button,#manageDialog button,body .footerTools button,body .actions button,body .account button,body .filters button,body .cardActions button{min-height:44px}
+#admin #accountsPanel .acFind,#admin #accountsPanel #batchBar,#admin #accountsPanel #acPager{gap:12px}
+#admin #accountsPanel #acMore>button{margin:10px 0 14px;white-space:normal}
+#admin #accountsPanel #admissionPanel button{white-space:normal}
+#manageDialog .modalFoot{gap:14px;padding-block:16px}
+#manageDialog .modalHead{gap:16px}
+#manageDialog .modalHead button{flex-shrink:0}
+#manageDialog .modalBody :is(.actions,.cardActions){margin-block:14px}
+#manageDialog .modalBody :is(input,textarea,select):not([type=checkbox],[type=radio]){margin-block:9px 12px}
+#manageDialog #councilList,#manageDialog #vRows{margin:12px 0}
+#manageDialog #councilList .check,#manageDialog #vRows .check{min-height:50px!important;gap:12px}
+#manageDialog #schoolPattern,#manageDialog #schoolNumbers,#manageDialog #numberColumn{margin-block:12px}
+#manageDialog #savePattern,#manageDialog #addNumbers{display:block;width:100%;margin:14px 0}
+#manageDialog #modalBody details:has(#schoolPattern){margin-bottom:18px!important}
+#manageDialog #modalBody details:has(#schoolPattern) summary{padding-block:8px}
+#manageDialog #newPoll>button,#manageDialog #newEvent>button{margin-top:12px}
+#admin .foldBody>button:not([hidden]),#manageDialog #modalBody>button:not([hidden]),body .compactBody>button:not([hidden]),#phoneCard>button:not([hidden]){display:block;margin-block:12px;max-width:100%;min-height:46px;white-space:normal}
+#boardGuide,#pollGuide,#eventGuide,#writeGuideOpen{margin-block:6px 16px;min-height:44px}
+#board .filters,#board .studentTabs,#board .studentSearch,#ovBoardPager{margin-block:16px}
+#admin #ovPage0>details{margin-block:14px}
+#admin .ovPage>button{margin-block:4px 12px}
+#notifications .sectionhead .actions{gap:12px 14px}
+#notifications #clearAll{margin-inline-start:14px}
+#admin .compactBody .actions:has(.danger){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#admin .compactBody .actions:has(.danger) button{white-space:normal;word-break:keep-all;padding-inline:8px;min-height:46px}
+#admin .compactBody .actions .danger{order:10;grid-column:1/-1;margin-top:6px}
+@media(max-width:600px){
+ body .header .account,body .filters,body .studentTabs,body .footerTools,#admin .ovMenu,body nav,#officeQuick{gap:10px}
+ #notifications .sectionhead .actions{display:grid;grid-template-columns:1fr 1.35fr;width:100%;gap:12px}
+ #notifications .sectionhead{flex-wrap:wrap}
+ #notifications .sectionhead button{padding-inline:6px;min-height:46px}
+ #notifications #clearAll{grid-column:1/-1;margin:4px 0 0}
+ #manageDialog .modalFoot button{flex:1 1 100px;min-width:0;padding:10px;word-break:keep-all;white-space:normal}
+ #admin .foldBody>button,#manageDialog #modalBody>button,.compactBody>button{width:100%}
+ #admin #accountsPanel .acItem{gap:9px}
+ #admin #accountsPanel .rosterActions{gap:12px}
+ #admin #accountsPanel .rosterActions button{padding:8px;min-width:46px}
+ #admin #accountsPanel #accountFilters{gap:8px}
+}
+@media(max-width:360px){
+ #admin #accountsPanel #accountFilters{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #admin #accountsPanel #accountFilters button{grid-column:span 2}
+ #admin #accountsPanel #accountFilters button:nth-child(n+4){grid-column:span 3}
+ #admin #accountsPanel .acItem:has(.rosterActions) .acEmail{min-width:100%}
+ #admin #accountsPanel .acItem .rosterActions{width:100%}
+ #admin #accountsPanel .acItem .rosterActions button{flex:1}
+ #admin #accountsPanel .acFind{flex-wrap:wrap;gap:10px}
+ #admin #accountsPanel .acFind input{min-width:125px}
+ #officeQuick button{font-size:13px}
+}
+@media(max-width:600px){
+ body:not(.ovAdmin)>header .header,body.ovAdmin.officeExpanded>header .header{gap:11px}
+}
+#board>button:not([hidden]){margin:6px 10px 16px 0;min-height:44px}
+#manageDialog .modalBody{scroll-padding-block:18px}
+#manageDialog .modalBody :is(button,input,select,textarea){scroll-margin-block:10px}
+#manageDialog .modalFoot{border-top:1px solid #8199be55}
+#manageDialog .modalHead,#manageDialog .modalFoot{flex-shrink:0}
+#manageDialog .modalFoot:empty{display:none}
+#notifications .sectionhead .actions:has(#clearAll){margin-bottom:14px}
+@media(max-height:490px){
+ #manageDialog .modalHead,#manageDialog .modalFoot{padding:8px 12px}
+ #manageDialog .modalHead h2{font-size:17px}
+ #manageDialog .modalFoot button{min-height:44px}
+}
 </style></head><body><div id="ivEntry" aria-labelledby="ivStartTitle" role="region">
 <div id="ivScreen"><div id="ivTop"><div id="ivArt"><img width="192" height="192" data-iv-logo alt=""></div><strong data-iv-brand></strong><p><span data-iv-school></span> 학생회</p></div>
 <div id="ivPanelStart"><div id="ivDots" aria-hidden="true"><i class="active"></i><i></i></div>
@@ -376,7 +451,7 @@ body.ovAdmin:not(.officeExpanded) header #ivBrand{flex-basis:32px;width:32px;hei
 <div id="roleLog"></div>
 </details>
 </section>
-<details class="dashPanel" id="suggestFold"><summary>건의 관리</summary><div class="foldBody"><p>공식 답변과 처리 상태, 중요도를 변경하려면 건의를 선택하세요.</p><button id="batchReplyOpen" type="button">유사 건의 일괄 답변</button><div class="cards" id="adminSuggestions"></div></div></details><details class="dashPanel"><summary>투표 관리</summary><div class="foldBody"><p>생성 후에는 투표 대상이 고정돼요. 대상과 일정을 확인한 뒤 공개 시작을 눌러 주세요.</p><div class="cards" id="manage"></div></div></details><details class="dashPanel" id="eventManagePanel"><summary>행사 관리 · 참여 및 만족도 집계</summary><div class="foldBody"><p>행사별 참여 신청 인원, 만족도 응답 수와 평균을 확인합니다. 만족도 조사는 행사별 시작·마감 버튼으로 관리합니다. 공개 행사에서 조사가 열리면 승인된 계정은 사전 신청 여부와 무관하게 응답할 수 있습니다.</p><div class="cards" id="eventManage"></div></div></details></section></main><dialog id="manageDialog" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="modalClose" aria-label="닫기">닫기</button></div><div class="modalBody" id="modalBody"></div><div class="modalFoot" id="modalFoot"></div></dialog><footer><strong><span data-iv-title></span></strong><br><span data-iv-school></span> 학생 의견 수렴 플랫폼<br><a id="officialInstagram" hidden target="_blank" rel="noopener noreferrer">학생회 공식 인스타그램 ↗</a><div style="margin-top:10px">© 2026 <span data-iv-title></span><br>기획 및 제작 · 김주완<br>Since November 2026 · <span id="releaseVersion">확인 중</span></div><span id="releaseNotice">운영 상태 확인 중</span><div style="font-size:12px;margin-top:4px">빌드 OV-1221-8</div><div class="footerTools"><button type="button" id="voiceTheme">다크 모드</button><button type="button" id="voiceFAQ">자주 묻는 질문</button><button type="button" id="voicePrivacy">개인정보 처리방침</button><button type="button" id="voiceInstall">앱 설치</button></div></footer><dialog class="voiceHelp" id="voiceHelp" aria-labelledby="voiceHelpTitle"><h2 id="voiceHelpTitle"></h2><div id="voiceHelpContent"></div><form method="dialog" class="actions"><button>닫기</button></form></dialog>
+<details class="dashPanel" id="suggestFold"><summary>건의 관리</summary><div class="foldBody"><p>공식 답변과 처리 상태, 중요도를 변경하려면 건의를 선택하세요.</p><button id="batchReplyOpen" type="button">유사 건의 일괄 답변</button><div class="cards" id="adminSuggestions"></div></div></details><details class="dashPanel"><summary>투표 관리</summary><div class="foldBody"><p>생성 후에는 투표 대상이 고정돼요. 대상과 일정을 확인한 뒤 공개 시작을 눌러 주세요.</p><div class="cards" id="manage"></div></div></details><details class="dashPanel" id="eventManagePanel"><summary>행사 관리 · 참여 및 만족도 집계</summary><div class="foldBody"><p>행사별 참여 신청 인원, 만족도 응답 수와 평균을 확인합니다. 만족도 조사는 행사별 시작·마감 버튼으로 관리합니다. 공개 행사에서 조사가 열리면 승인된 계정은 사전 신청 여부와 무관하게 응답할 수 있습니다.</p><div class="cards" id="eventManage"></div></div></details></section></main><dialog id="manageDialog" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="modalClose" aria-label="닫기">닫기</button></div><div class="modalBody" id="modalBody"></div><div class="modalFoot" id="modalFoot"></div></dialog><footer><strong><span data-iv-title></span></strong><br><span data-iv-school></span> 학생 의견 수렴 플랫폼<br><a id="officialInstagram" hidden target="_blank" rel="noopener noreferrer">학생회 공식 인스타그램 ↗</a><div style="margin-top:10px">© 2026 <span data-iv-title></span><br>기획 및 제작 · 김주완<br>Since November 2026 · <span id="releaseVersion">확인 중</span></div><span id="releaseNotice">운영 상태 확인 중</span><div style="font-size:12px;margin-top:4px">빌드 OV-1221-9</div><div class="footerTools"><button type="button" id="voiceTheme">다크 모드</button><button type="button" id="voiceFAQ">자주 묻는 질문</button><button type="button" id="voicePrivacy">개인정보 처리방침</button><button type="button" id="voiceInstall">앱 설치</button></div></footer><dialog class="voiceHelp" id="voiceHelp" aria-labelledby="voiceHelpTitle"><h2 id="voiceHelpTitle"></h2><div id="voiceHelpContent"></div><form method="dialog" class="actions"><button>닫기</button></form></dialog>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <div class="installTop"><img alt="" data-iv-logo><h2 id="installTitle">앱 설치</h2></div>
 <p id="installCopy">로그인 없이 설치할 수 있어요. 설치 후 홈 화면에서 앱을 열고 학교 계정으로 로그인하세요.</p>
