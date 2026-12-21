@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d67"><title>Our Voice</title><meta name="voice-build" content="OV-1221-2"><link rel="icon" href="ov-192.png"><link rel="apple-touch-icon" href="ov-180.png"><meta name="apple-mobile-web-app-title" content="Our Voice"><meta name="application-name" content="Our Voice"><link rel="manifest" href="manifest.webmanifest">
+<!doctype html><html lang="ko"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d67"><title>Our Voice</title><meta name="voice-build" content="OV-1221-3"><link rel="icon" href="ov-192.png"><link rel="apple-touch-icon" href="ov-180.png"><meta name="apple-mobile-web-app-title" content="Our Voice"><meta name="application-name" content="Our Voice"><link rel="manifest" href="manifest.webmanifest">
 <script>
 // One entry per independent deployment. Keep aliases for the same school together.
 // Supply only public project keys. Membership, roles, reports and push stay in that school's project.
@@ -305,7 +305,7 @@ html[data-voice-theme=dark] #admin .ovMonth{background:#202c40;border-color:#435
 <label class="check"><input type="checkbox" id="vSave"> 이 명단으로 학생회 명단 저장·교체</label></div>
 <small id="vInfo" role="status"></small><label>제목<input name="title" required></label><label>설명<textarea name="description"></textarea></label><label>선택지 (한 줄에 하나씩)<textarea name="options" required rows="4"></textarea></label><label>투표 시작 (한국 시간)<input type="datetime-local" name="start" required></label><label>투표 마감 (한국 시간)<input type="datetime-local" name="end" required></label><label class="check"><input type="checkbox" name="results" checked> 실시간 결과 공개 (해제하면 마감 후 공개)</label><button class="primary">투표 생성</button></form></details><details class="dashPanel"><summary>행사 등록</summary><form id="newEvent" class="panel foldBody"><label>제목<input name="title" required></label><label>설명<textarea name="description"></textarea></label><label>행사 시작 (한국 시간)<input type="datetime-local" name="start" required></label><label>행사 종료 (한국 시간)<input type="datetime-local" name="end" required></label><label>장소<input name="location" maxlength="100"></label><label class="check"><input type="checkbox" name="pinned"> 상단 고정</label><button class="primary">행사 등록</button></form></details></div><details class="dashPanel opsPanel" id="reportsPanel"><summary>학생회 활동 보고서</summary><div class="foldBody"><p>기간 내 접수·생성된 현재 보존 안건을 집계합니다. 개인정보와 개별 투표 내역은 포함하지 않습니다.</p><div class="reportRange"><label>시작일<input id="reportFrom" type="date"></label><label>종료일<input id="reportTo" type="date"></label><button id="makeReport" type="button">보고서 생성</button></div><div id="reportOutput" hidden></div></div></details><details class="dashPanel opsPanel" id="siteSettings" hidden><summary>사이트 설정 · 총괄 관리자 전용</summary><div class="foldBody"><p>학교에서 승인한 공식 학생회 인스타그램 주소만 등록하세요. 비워 두면 하단 링크가 숨겨집니다.</p><p id="releaseStatus">운영 상태 확인 중</p><button id="releaseOpen" type="button">운영 모드 설정</button><button id="editInstagram" type="button">인스타그램 주소 설정</button><button id="dataSecurityOpen" type="button">데이터 및 보안 관리</button></div></details><section id="accountsPanel" hidden>
 <div class="acHead"><h3>계정 관리</h3><button id="searchAccounts" type="button">새로고침</button></div>
-<div id="accountFilters" role="group" aria-label="계정 분류"></div>
+<button type="button" id="editCouncil" class="primary" style="width:100%;margin-bottom:12px">학생회 명단 관리</button><div id="accountFilters" role="group" aria-label="계정 분류"></div>
 <div class="acFind"><input type="search" id="accountSearch" autocomplete="off" placeholder="이메일 검색" aria-label="계정 이메일 검색"><button id="acMulti" aria-pressed="false">여러 명 선택</button></div>
 <div id="batchBar" aria-live="polite"></div>
 <div id="accountsList"></div>
@@ -316,7 +316,7 @@ html[data-voice-theme=dark] #admin .ovMonth{background:#202c40;border-color:#435
 <div id="roleLog"></div>
 </details>
 </section>
-<details class="dashPanel" id="suggestFold"><summary>건의 관리</summary><div class="foldBody"><p>공식 답변과 처리 상태, 중요도를 변경하려면 건의를 선택하세요.</p><button id="batchReplyOpen" type="button">유사 건의 일괄 답변</button><div class="cards" id="adminSuggestions"></div></div></details><details class="dashPanel"><summary>투표 관리</summary><div class="foldBody"><p>투표 공개, 수정, 마감 및 숨기기를 관리합니다.</p><div class="cards" id="manage"></div></div></details><details class="dashPanel" id="eventManagePanel"><summary>행사 관리 · 참여 및 만족도 집계</summary><div class="foldBody"><p>행사별 참여 신청 인원, 만족도 응답 수와 평균을 확인합니다. 만족도 조사는 행사별 시작·마감 버튼으로 관리합니다. 공개 행사에서 조사가 열리면 승인된 계정은 사전 신청 여부와 무관하게 응답할 수 있습니다.</p><div class="cards" id="eventManage"></div></div></details></section></main><dialog id="manageDialog" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="modalClose" aria-label="닫기">닫기</button></div><div class="modalBody" id="modalBody"></div><div class="modalFoot" id="modalFoot"></div></dialog><footer><strong><span data-iv-title></span></strong><br><span data-iv-school></span> 학생 의견 수렴 플랫폼<br><a id="officialInstagram" hidden target="_blank" rel="noopener noreferrer">학생회 공식 인스타그램 ↗</a><div style="margin-top:10px">© 2026 <span data-iv-title></span><br>기획 및 제작 · 김주완<br>Since November 2026 · <span id="releaseVersion">확인 중</span></div><span id="releaseNotice">운영 상태 확인 중</span><div style="font-size:12px;margin-top:4px">빌드 OV-1221-2</div><div class="footerTools"><button type="button" id="voiceTheme">다크 모드</button><button type="button" id="voiceFAQ">자주 묻는 질문</button><button type="button" id="voicePrivacy">개인정보 처리방침</button><button type="button" id="voiceInstall">앱 설치</button></div></footer><dialog class="voiceHelp" id="voiceHelp" aria-labelledby="voiceHelpTitle"><h2 id="voiceHelpTitle"></h2><div id="voiceHelpContent"></div><form method="dialog" class="actions"><button>닫기</button></form></dialog>
+<details class="dashPanel" id="suggestFold"><summary>건의 관리</summary><div class="foldBody"><p>공식 답변과 처리 상태, 중요도를 변경하려면 건의를 선택하세요.</p><button id="batchReplyOpen" type="button">유사 건의 일괄 답변</button><div class="cards" id="adminSuggestions"></div></div></details><details class="dashPanel"><summary>투표 관리</summary><div class="foldBody"><p>투표 공개, 수정, 마감 및 숨기기를 관리합니다.</p><div class="cards" id="manage"></div></div></details><details class="dashPanel" id="eventManagePanel"><summary>행사 관리 · 참여 및 만족도 집계</summary><div class="foldBody"><p>행사별 참여 신청 인원, 만족도 응답 수와 평균을 확인합니다. 만족도 조사는 행사별 시작·마감 버튼으로 관리합니다. 공개 행사에서 조사가 열리면 승인된 계정은 사전 신청 여부와 무관하게 응답할 수 있습니다.</p><div class="cards" id="eventManage"></div></div></details></section></main><dialog id="manageDialog" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="modalClose" aria-label="닫기">닫기</button></div><div class="modalBody" id="modalBody"></div><div class="modalFoot" id="modalFoot"></div></dialog><footer><strong><span data-iv-title></span></strong><br><span data-iv-school></span> 학생 의견 수렴 플랫폼<br><a id="officialInstagram" hidden target="_blank" rel="noopener noreferrer">학생회 공식 인스타그램 ↗</a><div style="margin-top:10px">© 2026 <span data-iv-title></span><br>기획 및 제작 · 김주완<br>Since November 2026 · <span id="releaseVersion">확인 중</span></div><span id="releaseNotice">운영 상태 확인 중</span><div style="font-size:12px;margin-top:4px">빌드 OV-1221-3</div><div class="footerTools"><button type="button" id="voiceTheme">다크 모드</button><button type="button" id="voiceFAQ">자주 묻는 질문</button><button type="button" id="voicePrivacy">개인정보 처리방침</button><button type="button" id="voiceInstall">앱 설치</button></div></footer><dialog class="voiceHelp" id="voiceHelp" aria-labelledby="voiceHelpTitle"><h2 id="voiceHelpTitle"></h2><div id="voiceHelpContent"></div><form method="dialog" class="actions"><button>닫기</button></form></dialog>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <div class="installTop"><img alt="" data-iv-logo><h2 id="installTitle">앱 설치</h2></div>
 <p id="installCopy">로그인 없이 설치할 수 있어요. 설치 후 홈 화면에서 앱을 열고 학교 계정으로 로그인하세요.</p>
@@ -1563,6 +1563,60 @@ $('modalClose').onclick=closeModal;
 dlg.addEventListener('close',()=>{if(!dlg.open)$('modalBody').querySelector('[data-private-author]')?.replaceChildren();if(restoreForm){restoreForm();restoreForm=null;}document.body.style.overflow='';});
 function openModal(title,publicView=false,sitePublic=false){if(!sitePublic){if(publicView)requireMember();else requireAdmin();}if(dlg.open)throw Error('modal already open');$('modalTitle').textContent=title;$('modalBody').replaceChildren();$('modalFoot').replaceChildren();document.body.style.overflow='hidden';dlg.showModal();return $('modalBody');}
 function localButton(text,fn,cls){const b=el('button',text,cls);b.type='button';b.onclick=fn;return b;}
+$('editCouncil').onclick=async()=>{
+ if(!owner||!admin)return
+ const uid=user.id,body=openModal('학생회 명단 관리'),panel=el('div'),info=el('p','명단을 불러오는 중…')
+ body.append(panel);panel.append(info)
+ const active=()=>owner&&admin&&uid===user?.id&&dlg.open&&body.contains(panel)
+ restoreForm=()=>{panel.remove();$('modalFoot').replaceChildren()}
+ $('modalFoot').append(localButton('취소',closeModal))
+ try{
+  const data=check(await db.rpc('iv_voter_list'))
+  if(!active())return
+  const rows=data.rows||[],before=rows.filter(x=>x.saved).map(x=>x.id),ids=new Set(before)
+  if(before.length!==data.count)throw Error()
+  const search=el('input'),list=el('div'),msg=el('p'),err=el('p'),bar=el('div',undefined,'actions')
+  let only=false
+  search.type='search';search.id='councilSearch';search.placeholder='승인된 계정 이메일 검색';search.setAttribute('aria-label',search.placeholder)
+  list.id='councilList';list.style.cssText='max-height:34dvh;overflow:auto;overflow-wrap:anywhere'
+  msg.setAttribute('role','status');err.setAttribute('role','alert')
+  info.textContent='새로 만드는 학생회 투표에 적용돼요. 기존 투표와 관리자 권한은 바뀌지 않아요.'
+  const filter=localButton('선택한 사람만',()=>{only=!only;search.value='';render()})
+  bar.append(filter);panel.append(search,bar,msg,list,err)
+  const save=localButton('명단 저장',async()=>{
+   if(!active()||save.disabled)return
+   if(!ids.size&&!confirm('학생회 명단을 비울까요? 기존 투표 대상은 유지돼요.'))return
+   save.disabled=true;panel.inert=true;err.textContent='저장 중…'
+   try{
+    const n=check(await db.rpc('iv_save_council',{p_before:before,p_members:[...ids]}))
+    if(active()){closeModal();notice('학생회 명단 '+n+'명을 저장했어요.')}
+   }catch(e){
+    if(active()){err.textContent=e.message==='roster_changed'?'다른 곳에서 명단이 바뀌었어요. 창을 다시 열어 주세요.':'저장하지 못했어요. 승인 상태와 연결을 확인해 주세요.';panel.inert=false;save.disabled=false}
+   }
+  },'primary')
+  save.id='councilSave';$('modalFoot').append(save)
+  function count(){
+   const removed=before.filter(id=>!ids.has(id)).length,added=ids.size-before.length+removed
+   msg.textContent='선택 '+ids.size+'명 · 추가 '+added+'명 · 제외 '+removed+'명'
+   save.disabled=!added&&!removed
+  }
+  function render(){
+   count();list.replaceChildren();filter.textContent=only?'전체 보기':'선택한 사람만'
+   const q=search.value.trim().toLowerCase()
+   for(const r of rows){
+    if(only&&!ids.has(r.id)||!(r.email||'').toLowerCase().includes(q))continue
+    const label=el('label',undefined,'check'),box=el('input')
+    label.style.cssText='display:flex;align-items:center;gap:10px;min-height:44px;margin:0;border-bottom:1px solid #8899aa33'
+    box.type='checkbox';box.checked=ids.has(r.id);box.style.flex='0 0 19px'
+    box.onchange=()=>{if(box.checked)ids.add(r.id);else ids.delete(r.id);if(only)render();else count()}
+    label.append(box,el('span',r.email||'이메일 없음'));list.append(label)
+   }
+   if(!list.children.length)list.append(el('p',only&&!ids.size?'선택된 계정이 없어요.':'일치하는 승인 계정이 없어요.'))
+  }
+  search.oninput=render;render()
+ }catch{if(active())info.textContent='명단을 불러오지 못했어요. 다시 열어 주세요.'}
+}
+
 function modalSave(text,fn,cls='primary'){const b=localButton(text,async()=>{if(b.disabled)return;b.disabled=true;const error=$('modalBody').querySelector('.modalError');if(error)error.textContent='';try{requireAdmin();await fn();}catch(e){console.error(e);if(error)error.textContent='저장하지 못했습니다. '+(e.message||'서버 권한을 확인해 주세요.');}finally{b.disabled=false;}},cls);$('modalFoot').append(b);return b;}
 function errorLine(body){body.append(el('p','','modalError'));}
 function field(form,label,name,type,value,required=false){const l=el('label',label),i=el(type==='textarea'?'textarea':'input');if(type!=='textarea')i.type=type;else i.rows=5;i.name=name;i.value=value??'';i.required=required;l.append(i);form.append(l);return i;}
