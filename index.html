@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d67"><title>Our Voice</title><meta name="voice-build" content="OV-1221-9"><link rel="icon" href="ov-192.png"><link rel="apple-touch-icon" href="ov-180.png"><meta name="apple-mobile-web-app-title" content="Our Voice"><meta name="application-name" content="Our Voice"><link rel="manifest" href="manifest.webmanifest">
+<!doctype html><html lang="ko"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d67"><title>Our Voice</title><meta name="voice-build" content="OV-1221-10"><link rel="icon" href="ov-192.png"><link rel="apple-touch-icon" href="ov-180.png"><meta name="apple-mobile-web-app-title" content="Our Voice"><meta name="application-name" content="Our Voice"><link rel="manifest" href="manifest.webmanifest">
 <script>
 // One entry per independent deployment. Keep aliases for the same school together.
 // Supply only public project keys. Membership, roles, reports and push stay in that school's project.
@@ -413,6 +413,16 @@ body nav,body .cards{gap:14px}
  #manageDialog .modalHead h2{font-size:17px}
  #manageDialog .modalFoot button{min-height:44px}
 }
+</style><style>
+#ovResults:not([hidden]),#ovUnreadBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 16px}
+#ovResults strong{font-size:15px;margin-right:auto}
+#ovResults button,#ovUnreadBar button,#ovResults select{min-height:44px;margin:0;width:auto;max-width:100%;font-size:14px;padding:9px 12px}
+#ovUnreadBar button[aria-pressed=true]{color:white;background:#214fa4}
+#ovUnreadBar small{font-size:13px}
+#ovBoardPager:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;max-width:490px;margin:18px auto;gap:10px;text-align:center}
+#ovBoardPager strong{font-size:14px;overflow-wrap:anywhere}
+#ovBoardPager button{min-height:46px;padding:10px}
+#ovBoardPager button:last-child{grid-column:1/-1}
 </style></head><body><div id="ivEntry" aria-labelledby="ivStartTitle" role="region">
 <div id="ivScreen"><div id="ivTop"><div id="ivArt"><img width="192" height="192" data-iv-logo alt=""></div><strong data-iv-brand></strong><p><span data-iv-school></span> 학생회</p></div>
 <div id="ivPanelStart"><div id="ivDots" aria-hidden="true"><i class="active"></i><i></i></div>
@@ -451,7 +461,7 @@ body nav,body .cards{gap:14px}
 <div id="roleLog"></div>
 </details>
 </section>
-<details class="dashPanel" id="suggestFold"><summary>건의 관리</summary><div class="foldBody"><p>공식 답변과 처리 상태, 중요도를 변경하려면 건의를 선택하세요.</p><button id="batchReplyOpen" type="button">유사 건의 일괄 답변</button><div class="cards" id="adminSuggestions"></div></div></details><details class="dashPanel"><summary>투표 관리</summary><div class="foldBody"><p>생성 후에는 투표 대상이 고정돼요. 대상과 일정을 확인한 뒤 공개 시작을 눌러 주세요.</p><div class="cards" id="manage"></div></div></details><details class="dashPanel" id="eventManagePanel"><summary>행사 관리 · 참여 및 만족도 집계</summary><div class="foldBody"><p>행사별 참여 신청 인원, 만족도 응답 수와 평균을 확인합니다. 만족도 조사는 행사별 시작·마감 버튼으로 관리합니다. 공개 행사에서 조사가 열리면 승인된 계정은 사전 신청 여부와 무관하게 응답할 수 있습니다.</p><div class="cards" id="eventManage"></div></div></details></section></main><dialog id="manageDialog" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="modalClose" aria-label="닫기">닫기</button></div><div class="modalBody" id="modalBody"></div><div class="modalFoot" id="modalFoot"></div></dialog><footer><strong><span data-iv-title></span></strong><br><span data-iv-school></span> 학생 의견 수렴 플랫폼<br><a id="officialInstagram" hidden target="_blank" rel="noopener noreferrer">학생회 공식 인스타그램 ↗</a><div style="margin-top:10px">© 2026 <span data-iv-title></span><br>기획 및 제작 · 김주완<br>Since November 2026 · <span id="releaseVersion">확인 중</span></div><span id="releaseNotice">운영 상태 확인 중</span><div style="font-size:12px;margin-top:4px">빌드 OV-1221-9</div><div class="footerTools"><button type="button" id="voiceTheme">다크 모드</button><button type="button" id="voiceFAQ">자주 묻는 질문</button><button type="button" id="voicePrivacy">개인정보 처리방침</button><button type="button" id="voiceInstall">앱 설치</button></div></footer><dialog class="voiceHelp" id="voiceHelp" aria-labelledby="voiceHelpTitle"><h2 id="voiceHelpTitle"></h2><div id="voiceHelpContent"></div><form method="dialog" class="actions"><button>닫기</button></form></dialog>
+<details class="dashPanel" id="suggestFold"><summary>건의 관리</summary><div class="foldBody"><p>공식 답변과 처리 상태, 중요도를 변경하려면 건의를 선택하세요.</p><button id="batchReplyOpen" type="button">유사 건의 일괄 답변</button><div class="cards" id="adminSuggestions"></div></div></details><details class="dashPanel"><summary>투표 관리</summary><div class="foldBody"><p>생성 후에는 투표 대상이 고정돼요. 대상과 일정을 확인한 뒤 공개 시작을 눌러 주세요.</p><div class="cards" id="manage"></div></div></details><details class="dashPanel" id="eventManagePanel"><summary>행사 관리 · 참여 및 만족도 집계</summary><div class="foldBody"><p>행사별 참여 신청 인원, 만족도 응답 수와 평균을 확인합니다. 만족도 조사는 행사별 시작·마감 버튼으로 관리합니다. 공개 행사에서 조사가 열리면 승인된 계정은 사전 신청 여부와 무관하게 응답할 수 있습니다.</p><div class="cards" id="eventManage"></div></div></details></section></main><dialog id="manageDialog" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="modalClose" aria-label="닫기">닫기</button></div><div class="modalBody" id="modalBody"></div><div class="modalFoot" id="modalFoot"></div></dialog><footer><strong><span data-iv-title></span></strong><br><span data-iv-school></span> 학생 의견 수렴 플랫폼<br><a id="officialInstagram" hidden target="_blank" rel="noopener noreferrer">학생회 공식 인스타그램 ↗</a><div style="margin-top:10px">© 2026 <span data-iv-title></span><br>기획 및 제작 · 김주완<br>Since November 2026 · <span id="releaseVersion">확인 중</span></div><span id="releaseNotice">운영 상태 확인 중</span><div style="font-size:12px;margin-top:4px">빌드 OV-1221-10</div><div class="footerTools"><button type="button" id="voiceTheme">다크 모드</button><button type="button" id="voiceFAQ">자주 묻는 질문</button><button type="button" id="voicePrivacy">개인정보 처리방침</button><button type="button" id="voiceInstall">앱 설치</button></div></footer><dialog class="voiceHelp" id="voiceHelp" aria-labelledby="voiceHelpTitle"><h2 id="voiceHelpTitle"></h2><div id="voiceHelpContent"></div><form method="dialog" class="actions"><button>닫기</button></form></dialog>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <div class="installTop"><img alt="" data-iv-logo><h2 id="installTitle">앱 설치</h2></div>
 <p id="installCopy">로그인 없이 설치할 수 있어요. 설치 후 홈 화면에서 앱을 열고 학교 계정으로 로그인하세요.</p>
@@ -1247,7 +1257,23 @@ function ovMove(by){
  refresh().then(()=>{if(tab==='board'&&!ovFailed)$('boardSearch').scrollIntoView({block:'start'})})
 }
 const ovPrevious=localButton('이전',()=>ovMove(-20)),ovNext=localButton('다음',()=>ovMove(20))
-ovPager.append(ovPrevious,ovPageLabel,ovNext)
+const ovResults=el('div'),ovTotal=el('strong'),ovJump=el('select')
+ovResults.id='ovResults';ovResults.hidden=true;ovTotal.setAttribute('role','status')
+ovJump.id='ovJump';ovJump.setAttribute('aria-label','건의 페이지 이동')
+ovJump.onchange=()=>{
+ const offset=Number(ovJump.value)
+ ovJump.value=String(ovOffset)
+ if(offset!==ovOffset)ovMove(offset-ovOffset)
+}
+const ovResetView=localButton('조건 초기화',()=>{
+ clearTimeout(searchTimer);$('boardSearch').value='';$('sort').value='new';filter='all';ovOffset=0
+ document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'))
+ refresh()
+})
+ovResetView.id='ovResetView'
+ovResults.append(ovTotal,ovResetView,ovJump)
+$('boardSearch').closest('label').after(ovResults)
+ovPager.append(ovPrevious,ovPageLabel,ovNext,localButton('↑ 검색으로 돌아가기',()=>{$('boardSearch').scrollIntoView({block:'center'});$('boardSearch').focus({preventScroll:true})}))
 $('cards').after(ovPager)
 const ovUUID=x=>typeof x==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(x)
 async function ovBoard(n,local){
@@ -1272,6 +1298,16 @@ async function ovBoard(n,local){
  if(cards.length)$('cards').replaceChildren(...cards)
  else empty($('cards'),q||filter!=='all'?'조건에 맞는 건의가 없어요.':'표시할 건의가 없어요.')
  ovPageLabel.textContent=(1+ovOffset/20)+' / '+Math.ceil(data.total/20)+' · '+data.total+'건'
+ const pagesN=Math.ceil(data.total/20)
+ ovResults.hidden=false
+ ovTotal.textContent=(q||filter!=='all'?'결과 ':'전체 ')+data.total+'건'
+ ovResetView.hidden=!q&&filter==='all'&&!popular
+ ovJump.hidden=pagesN<=1
+ if(ovJump.options.length!==pagesN){
+  ovJump.replaceChildren()
+  for(let i=0;i<pagesN;i++)ovJump.add(new Option((i+1)+'쪽 / '+pagesN,String(i*20)))
+ }
+ ovJump.value=String(ovOffset)
  ovPrevious.disabled=ovOffset===0;ovNext.disabled=ovOffset+20>=data.total;ovPager.hidden=data.total<=20
 }
 
@@ -1297,7 +1333,23 @@ function manageCard(x){const poll=x.table==='polls',c=el('article',undefined,'ca
 let ovBellSeq=0
 async function updateBell(){if(!member||!user||!navigator.onLine)return;const uid=user.id,seq=++ovBellSeq;try{const r=await db.from('voice_notifications').select('id',{count:'exact',head:true}).is('read_at',null);check(r);if(seq===ovBellSeq&&user?.id===uid&&member){$('bell').textContent='알림'+(r.count?' ('+r.count+')':'');newCount(uid,r.count)}}catch(e){console.error(e);}}
 $('bell').onclick=()=>show(tab==='notifications'?'board':'notifications');
-async function renderNotices(n){const uid=user.id;const [a,p]=await Promise.all([db.from('voice_notifications').select('id,title,body,created_at,read_at').order('created_at',{ascending:false}).limit(100),db.from('polls').select('id,title,starts_at,ends_at').eq('is_active',true).is('deleted_at',null).gt('ends_at',new Date().toISOString()).lte('ends_at',new Date(Date.now()+3600000).toISOString())]);const items=check(a)||[],polls=check(p)||[];const urgent=[];for(const x of polls){if(phase(x)==='진행 중'&&!check(await db.rpc('has_voted',{p_poll_id:x.id})))urgent.push(x);}if(n!==epoch||user?.id!==uid)return;$('urgent').hidden=!urgent.length;$('urgent').replaceChildren(el('strong','마감 임박 투표'),...urgent.map(x=>btn(x.title+' · '+localDate(x.ends_at),()=>show('poll'))));$('noticeList').replaceChildren();if(!items.length)empty($('noticeList'),'아직 알림이 없습니다.');for(const x of items){const c=el('article',undefined,'noticeItem'+(x.read_at?'':' unread'));c.append(el('strong',x.title),el('p',x.body),el('small',localDate(x.created_at)));if(!x.read_at)c.append(btn('읽음',async()=>{requireMember();check(await db.from('voice_notifications').update({read_at:new Date().toISOString()}).eq('id',x.id));await renderNotices(epoch);await updateBell();}));c.append(localButton('삭제',()=>clearNotices('one',x.id),'danger'));c.dataset.compactKey=x.id;$('noticeList').append(c);}compactList($('noticeList'),'noticeList','article.noticeItem','strong');await updateBell();}
+let ovUnread=false,ovNoticeSeq=0
+const ovUnreadBar=el('div'),ovUnreadBtn=localButton('안 읽은 알림만',()=>{
+ if(!member||tab!=='notifications')return
+ ovUnread=!ovUnread;ovPaintUnread();$('noticeList').replaceChildren(el('p','알림을 불러오는 중…'));refresh()
+}),ovUnreadHint=el('small')
+ovUnreadBar.id='ovUnreadBar';ovUnreadBar.append(ovUnreadBtn,ovUnreadHint)
+$('noticeList').before(ovUnreadBar)
+function ovPaintUnread(){
+ ovUnreadBtn.setAttribute('aria-pressed',String(ovUnread))
+ ovUnreadBtn.textContent=ovUnread?'전체 알림 보기':'안 읽은 알림만'
+ ovUnreadHint.textContent=ovUnread?'안 읽은 알림 중 최근 100건까지':'최근 100건까지'
+}
+ovPaintUnread()
+async function renderNotices(n){const uid=user.id,seq=++ovNoticeSeq;
+let query=db.from('voice_notifications').select('id,title,body,created_at,read_at')
+if(ovUnread)query=query.is('read_at',null)
+const [a,p]=await Promise.all([query.order('created_at',{ascending:false}).limit(100),db.from('polls').select('id,title,starts_at,ends_at').eq('is_active',true).is('deleted_at',null).gt('ends_at',new Date().toISOString()).lte('ends_at',new Date(Date.now()+3600000).toISOString())]);const items=check(a)||[],polls=check(p)||[];const urgent=[];for(const x of polls){if(phase(x)==='진행 중'&&!check(await db.rpc('has_voted',{p_poll_id:x.id})))urgent.push(x);}if(seq!==ovNoticeSeq||n!==epoch||user?.id!==uid)return;$('urgent').hidden=!urgent.length;$('urgent').replaceChildren(el('strong','마감 임박 투표'),...urgent.map(x=>btn(x.title+' · '+localDate(x.ends_at),()=>show('poll'))));$('noticeList').replaceChildren();if(!items.length)empty($('noticeList'),ovUnread?'안 읽은 알림이 없어요.':'아직 알림이 없습니다.');for(const x of items){const c=el('article',undefined,'noticeItem'+(x.read_at?'':' unread'));c.append(el('strong',x.title),el('p',x.body),el('small',localDate(x.created_at)));if(!x.read_at)c.append(btn('읽음',async()=>{requireMember();check(await db.from('voice_notifications').update({read_at:new Date().toISOString()}).eq('id',x.id));await renderNotices(epoch);await updateBell();}));c.append(localButton('삭제',()=>clearNotices('one',x.id),'danger'));c.dataset.compactKey=x.id;$('noticeList').append(c);}compactList($('noticeList'),'noticeList','article.noticeItem','strong');await updateBell();}
 function clearNotices(scope,id=null){run(async()=>{
  requireMember();const uid=user.id;
  if(!confirm(({one:'이 알림을',read:'내가 읽은 알림을 모두',all:'읽지 않은 알림을 포함해 내 알림 전체를'})[scope]+' 삭제할까요? 삭제 후에는 복구할 수 없습니다.'))return;
@@ -1411,7 +1463,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{show(b.dataset
 let authGeneration=0
 async function session(s){
  ovSessionError=false;const authCheck=++authGeneration
- ++epoch;boardSnapshot=null;ovPager.hidden=true;ovLoading=null;ovOffset=0;ovCriteria=""
+ ++epoch;boardSnapshot=null;ovPager.hidden=true;ovResults.hidden=true;ovUnread=false;ovNoticeSeq++;ovPaintUnread();ovLoading=null;ovOffset=0;ovCriteria=""
  if(!s?.user)ovClear();
  if(user?.id!==s?.user?.id){
   if(user)ovClear();$('boardSearch').value='';filter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'))
@@ -2411,7 +2463,7 @@ async function careStats(){
 }
 function careNews(){
  const b=openModal('업데이트 내역',false,true)
- b.append(el('h3','2026년 12월 21일'),el('p','투표·행사 공개 전 대상 확인과 작성 중 닫기 경고를 추가했어요. 관리 홈에 업무별 바로가기와 건의 검색을 추가했어요. 학생회 명단을 학번으로 일괄 추가하고 투표 대상을 지정할 수 있어요. 관리자·건의·투표·행사 안내를 업데이트했어요. 건의 목록을 20건씩 표시하고 전체 건의를 검색할 수 있게 했어요. 총괄 관리자는 운영 점검에서 자동 작업 결과를 확인할 수 있어요.'),el('h3','2026년 12월 20일'),el('p','계정 목록 제외, 쓰기 점검, 보관 기한 확인과 새 버전 안내가 추가됐어요.'),el('p','학생회 월간 활동 요약을 볼 수 있어요. 알림 센터에서 이의를 제기하거나 페이지 아래에서 탈퇴를 요청할 수 있어요.'),el('p','관리 업무를 메뉴별로 나누고 지난달 활동 보고서 자동 저장을 시작했어요.'))
+ b.append(el('h3','2026년 12월 21일'),el('p','건의 페이지 이동과 검색 초기화, 안 읽은 알림만 보기를 추가했어요. 투표·행사 공개 전 대상 확인과 작성 중 닫기 경고를 추가했어요. 관리 홈에 업무별 바로가기와 건의 검색을 추가했어요. 학생회 명단을 학번으로 일괄 추가하고 투표 대상을 지정할 수 있어요. 관리자·건의·투표·행사 안내를 업데이트했어요. 건의 목록을 20건씩 표시하고 전체 건의를 검색할 수 있게 했어요. 총괄 관리자는 운영 점검에서 자동 작업 결과를 확인할 수 있어요.'),el('h3','2026년 12월 20일'),el('p','계정 목록 제외, 쓰기 점검, 보관 기한 확인과 새 버전 안내가 추가됐어요.'),el('p','학생회 월간 활동 요약을 볼 수 있어요. 알림 센터에서 이의를 제기하거나 페이지 아래에서 탈퇴를 요청할 수 있어요.'),el('p','관리 업무를 메뉴별로 나누고 지난달 활동 보고서 자동 저장을 시작했어요.'))
  $('modalFoot').append(localButton('닫기',closeModal))
 }
 const careMonthly=btn('학생회 월간 활동',careStats),careReset=localButton('숨긴 글 다시 보기',()=>{localStorage.removeItem(careKey());refresh()})
@@ -2521,7 +2573,7 @@ $('eventGuide').onclick=()=>ovReadGuide('행사 참여 안내',[
  ['만족도 조사','행사 신청과 별도로 열려요. 학생회가 조사를 시작하면 행사 목록의 만족도 조사에서 응답하세요. 행사 종료 후에도 조사가 열려 있으면 참여할 수 있어요.']
 ])
 $('boardGuide').onclick=()=>ovReadGuide('건의 게시판 안내',[
- ['비슷한 의견 찾기','건의 검색에 제목이나 내용의 핵심 단어를 입력하세요. 목록은 한 번에 20건씩 보여요.'],
+ ['비슷한 의견 찾기','건의 검색에 제목이나 내용의 핵심 단어를 입력하세요. 한 번에 20건씩 보여요. 검색 아래에서 원하는 쪽으로 이동하거나 조건 초기화로 전체 목록을 볼 수 있어요.'],
  ['공감과 구독','같은 의견이면 공감하고, 처리 과정이 궁금하면 관심 건의를 구독하세요. 내 글은 나의 활동에서 확인할 수 있어요.'],
  ['신고와 문의','욕설이나 개인정보가 포함된 글은 신고해 주세요. 내 건의에 대한 조치는 알림 센터에서 확인하고 필요한 경우 이의를 제기할 수 있어요.']
 ])
